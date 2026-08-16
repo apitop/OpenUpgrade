@@ -20,7 +20,7 @@ def _check_xml(self):
     with mute_logger("odoo.addons.base.models.ir_ui_view"):
         try:
             return View._check_xml._original_method(self)
-        except ValidationError as e:
+        except (ValidationError, TypeError, AttributeError) as e:
             _logger.warning(
                 "Can't render custom view %s for model %s. "
                 "Assuming you are migrating between major versions of Odoo. "

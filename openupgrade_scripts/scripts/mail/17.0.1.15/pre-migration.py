@@ -138,6 +138,7 @@ def _mail_activity_plan(env):
 
 @openupgrade.migrate()
 def migrate(env, version):
+    # import pdb; pdb.set_trace()  # Debug th oui je passe bien là, par contre est ce que les mail.channel et autres ont disparu ?
     openupgrade.rename_models(env.cr, _models_renames)
     openupgrade.rename_tables(env.cr, _tables_renames)
     openupgrade.rename_fields(env, _fields_renames)
